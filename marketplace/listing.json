@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "visibility": "public",
+  "overview": {
+    "tagline": "Part 2 of 2: devices and ready-to-call flows in your Fuuz tenant for the Factory Sim Historian simulator.",
+    "categories": [
+      "Manufacturing"
+    ],
+    "mainImage": {
+      "file": "images/main.png",
+      "alt": "Factory Sim Historian Package: the Fuuz package for the plant historian (QuestDB) simulator"
+    },
+    "description": [
+      "Part 2 of 2. This Fuuz package connects your tenant to the plant historian (QuestDB) simulator, which is Part 1 (the Factory Sim Historian listing) and runs in Docker on your own computer. It adds 1 device and 6 data flows, bound to the device gateway the Factory Simulation Suite installs and pairs as sims-gateway.",
+      "The simulator: a QuestDB historian holding four weeks of history from three of the plants. Use it for read history from and write values to an on-premise historian. Bootcamp course 4.",
+      "Order of install: the Factory Simulation Suite once (installer, launch panel, gateway), then the simulator from the launch panel, pair the gateway with your tenant once, then this package into the same tenant."
+    ],
+    "highlights": [
+      {
+        "title": "Ready-made devices on sims-gateway",
+        "body": "1 device and 6 data flows, already pointed at the simulator's ports on the suite's device gateway."
+      },
+      {
+        "title": "Flows to call",
+        "body": "6 System flows you call from your own flows, screens or the API, the same calls a real system answers."
+      },
+      {
+        "title": "Part 2 of 2",
+        "body": "Needs Part 1, the Factory Sim Historian simulator, running on a computer with the Factory Simulation Suite."
+      }
+    ],
+    "screenshots": []
+  },
+  "pricing": {
+    "model": "free",
+    "detail": "No cost."
+  },
+  "support": {
+    "email": "sales@fuuz.com",
+    "url": "",
+    "sla": "No service level agreement. Questions and issues through the Fuuz Community.",
+    "phone": ""
+  },
+  "security": {
+    "residency": "Only in your Fuuz environment. The simulator runs on your computer and sends its data through your own device gateway.",
+    "external": false,
+    "externalDetail": "",
+    "certs": "",
+    "notes": "The package adds devices and flows. Its HTTP Client device carries the simulator's default historian login (admin / quest) as a Basic auth header; change it on the device to reach another QuestDB. The simulator ports listen only on your computer (localhost) by default."
+  },
+  "install": {
+    "prerequisites": [
+      "Part 1, the Factory Sim Historian simulator, installed from the Factory Simulation Suite's launch panel or installer",
+      "The suite's Fuuz device gateway paired with this tenant as sims-gateway (http://localhost:5990, one tenant per gateway)",
+      "A Fuuz role that allows installing packages"
+    ],
+    "steps": [
+      {
+        "text": "Install the Factory Simulation Suite once (https://github.com/Fuuz-Deployment/factory-simulation-suite#install), then install the Factory Sim Historian simulator from its launch panel at http://localhost:7990.",
+        "image": ""
+      },
+      {
+        "text": "Open the gateway at http://localhost:5990, sign in with your Fuuz email, password and domain, pick this tenant and click Create/Log in user. It pairs as sims-gateway.",
+        "image": ""
+      },
+      {
+        "text": "Install this package (Plant Sim Historian@0.1.0.fuuz) into the same tenant.",
+        "image": ""
+      },
+      {
+        "text": "Run its flows from Data Flows, or call them from your own flows, screens or the API.",
+        "image": ""
+      }
+    ],
+    "after": "In Fuuz, Development > Edge Gateway > Gateways shows sims-gateway with Status Ok, and the package's devices start streaming. its dashboard shows live values. The simulator's own page (launch panel, http://localhost:7990) lists the same steps under Connect to Fuuz."
+  }
+}
